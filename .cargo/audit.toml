@@ -1,0 +1,51 @@
+# Advisories accepted for this fork, each with the reason it doesn't reach the
+# release binary. Everything with a semver-compatible fix was cleared with
+# cargo update; these need a breaking bump or a newer upstream release. Drop
+# entries as the fork is rebased. Anything new fails the Audit workflow.
+#
+# The release runs db_engine = "lmdb", and the S3 API is reached only through
+# a gateway that never grants owner permission to a key.
+
+[advisories]
+ignore = [
+    # h2 0.3, rustls 0.21, rustls-webpki 0.101: aws-sdk-s3, a dev-dependency
+    # of the integration tests. Not in the garage binary.
+    "RUSTSEC-2026-0258",
+    "RUSTSEC-2026-0346",
+    "RUSTSEC-2026-0349",
+    "RUSTSEC-2026-0104",
+    "RUSTSEC-2026-0098",
+    "RUSTSEC-2026-0099",
+    "RUSTSEC-2026-0382",
+
+    # protobuf 2.28, recursion when parsing: the prometheus exporter only
+    # encodes.
+    "RUSTSEC-2024-0437",
+
+    # parse_duration 2.1: operator input only (CLI flags, garage.toml).
+    "RUSTSEC-2021-0041",
+
+    # libsqlite3-sys 0.36: the sqlite engine is compiled in but unused with
+    # lmdb; needs rusqlite 0.40.
+    "RUSTSEC-2026-0459",
+
+    # kube-client 3.1: kubernetes-discovery feature, not built.
+    "RUSTSEC-2026-0600",
+
+    # lru 0.16: aws-sdk-s3, dev-only.
+    "RUSTSEC-2026-0253",
+
+    # Unmaintained, no fix: paste, pin-utils, proc-macro-error, structopt,
+    # unsafe-libyaml, chrono, humantime.
+    "RUSTSEC-2024-0436",
+    "RUSTSEC-2026-0441",
+    "RUSTSEC-2024-0370",
+    "RUSTSEC-2022-0104",
+    "RUSTSEC-2024-0449",
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2026-0542",
+]
+
+# spin 0.9.8 and 0.10.0 are yanked but have no advisory.
+[yanked]
+enabled = false
